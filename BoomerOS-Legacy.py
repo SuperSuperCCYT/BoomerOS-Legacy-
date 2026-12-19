@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.6"
+VERSION = "1.0.7"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 
@@ -80,9 +80,7 @@ def update_boomeros():
 		clear()
 
 
-print(f"BoomerOS V{VERSION} (Legacy)")
-print("This project is so small, it could fit into a floppy disk!")
-print("Type 'help' for a list of commands")
+clear()
 
 while True:
 	cmd = input("BoomerOS> ").strip().lower()
