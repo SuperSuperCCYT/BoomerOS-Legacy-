@@ -26,7 +26,7 @@ def restart():
 def update_boomeros():
 	print("Checking for updates...")
 
-	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS(Legacy).py"
+	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS-Legacy.py"
 
 	try:
 		request = urllib.request.Request(
