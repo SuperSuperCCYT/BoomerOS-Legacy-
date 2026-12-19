@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 
