@@ -48,6 +48,7 @@ def update_boomeros():
 		current = RUNNING_CODE
 
 		if not newest.strip():
+			os.system("cls" if os.name == "nt" else "clear")
 			raise ValueError("Downloaded file is empty.")
 			time.sleep(3)
 			clear()
@@ -55,6 +56,7 @@ def update_boomeros():
 		compile(newest, str(file), "exec")
 
 		if current.replace(b"\r\n", b"\n") == newest.replace(b"\r\n", b"\n"):
+			os.system("cls" if os.name == "nt" else "clear")
 			print("No updates available.")
 			time.sleep(3)
 			clear()
