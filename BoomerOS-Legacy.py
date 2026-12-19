@@ -13,6 +13,7 @@ import shutil
 from pathlib import Path
 
 VERSION = "1.0.4"
+RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 
 def clear():
@@ -38,7 +39,7 @@ def update_boomeros():
 			newest = response.read()
 
 		file = Path(__file__).resolve()
-		current = file.read_bytes()
+		current = RUNNING_CODE
 
 		if not newest.strip():
 			raise ValueError("Downloaded file is empty.")
