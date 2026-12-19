@@ -48,50 +48,54 @@ while True:
 		clear()
 
 	elif cmd == "update":
-		clear()
-		print("Checking for updates...")
+		import os
+import sys
+import time
+import shutil
+import urllib.request
+from pathlib import Path
 
-		url = "https://gitlab.com/fishfeel-studios-group/minios/-/raw/main/BoomerOS?ref_type=heads"
 
-		try:
-			request = urllib.request.Request(
-				url,
-				headers={"User-Agent": "BoomerOS-Updater/1.0"}
-			)
+def update_boomeros():
+	print("Checking for updates...")
 
-			with urllib.request.urlopen(request, timeout=15) as response:
-				newest = response.read()
+	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/main/BoomerOS%28Legacy%29.py"
 
-			file = Path(__file__).resolve()
-			current = file.read_bytes()
+	try:
+		request = urllib.request.Request(
+			url,
+			headers={"User-Agent": "BoomerOS-Legacy-Updater/1.0"}
+		)
 
-			if not newest.strip():
-				raise ValueError("Downloaded file is empty.")
+		with urllib.request.urlopen(request, timeout=15) as response:
+			newest = response.read()
 
-			compile(newest, str(file), "exec")
+		file = Path(__file__).resolve()
+		current = file.read_bytes()
 
-			if current.replace(b"\r\n", b"\n") == newest.replace(b"\r\n", b"\n"):
-				print("No updates available.")
-				time.sleep(3)
+		if not newest.strip():
+			raise ValueError("Downloaded file is empty.")
 
-			else:
-				shutil.copy2(file, str(file) + ".bak")
+		compile(newest, str(file), "exec")
 
-				temp = file.with_name(file.name + ".tmp")
-				temp.write_bytes(newest)
-				os.replace(temp, file)
-
-				print("Update installed! Restarting...")
-				time.sleep(3)
-				restart()
-
-		except urllib.error.HTTPError as error:
-			print("GitLab download failed:", error.code, error.reason)
+		if current.replace(b"\r\n", b"\n") == newest.replace(b"\r\n", b"\n"):
+			print("No updates available.")
 			time.sleep(3)
+			return
 
-		except (OSError, SyntaxError, ValueError) as error:
-			print("Update failed:", error)
-			time.sleep(3)
+		shutil.copy2(file, str(file) + ".bak")
+
+		temp = file.with_name(file.name + ".tmp")
+		temp.write_bytes(newest)
+		os.replace(temp, file)
+
+		print("Update installed! Restarting...")
+		time.sleep(3)
+		os.execv(sys.executable, [sys.executable] + sys.argv)
+
+	except (OSError, SyntaxError, ValueError) as error:
+		print("Update failed:", error)
+		time.sleep(3)
 
 	elif cmd == "end":
 		print("Ending...")
