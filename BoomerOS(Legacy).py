@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 
 
 def clear():
@@ -78,7 +78,7 @@ while True:
 		print("Here are some commands you can run:")
 		print("end: Ends BoomerOS")
 		print("update: Checks for updates")
-		print("home: Restarts BoomerOS")
+		print("restart: Restarts BoomerOS")
 		print("clear: Clears the terminal")
 		print("Type 'back' to return")
 
@@ -97,7 +97,7 @@ while True:
 		print("BoomerOS stopped")
 		sys.exit()
 
-	elif cmd == "home":
+	elif cmd == "restart":
 		print("Restarting...")
 		restart()
 
