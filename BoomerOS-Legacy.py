@@ -49,12 +49,15 @@ def update_boomeros():
 
 		if not newest.strip():
 			raise ValueError("Downloaded file is empty.")
+			time.sleep(3)
+			clear()
 
 		compile(newest, str(file), "exec")
 
 		if current.replace(b"\r\n", b"\n") == newest.replace(b"\r\n", b"\n"):
 			print("No updates available.")
 			time.sleep(3)
+			clear()
 			return
 
 		shutil.copy2(file, str(file) + ".bak")
@@ -72,6 +75,7 @@ def update_boomeros():
 	except (OSError, SyntaxError, ValueError) as error:
 		print("Update failed:", error)
 		time.sleep(3)
+		clear()
 
 
 print(f"BoomerOS V{VERSION} (Legacy)")
