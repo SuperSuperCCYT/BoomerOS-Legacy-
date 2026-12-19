@@ -86,7 +86,7 @@ while True:
 	cmd = input("BoomerOS> ").strip().lower()
 
 	if cmd == "help":
-		clear()
+		os.system("cls" if os.name == "nt" else "clear")
 		print("Here are some commands you can run:")
 		print("end: Stops BoomerOS")
 		print("update: Checks for updates")
@@ -103,6 +103,7 @@ while True:
 		update_boomeros()
 
 	elif cmd == "end":
+		os.system("cls" if os.name == "nt" else "clear")
 		print("Ending...")
 		time.sleep(2)
 		clear()
@@ -110,6 +111,7 @@ while True:
 		sys.exit()
 
 	elif cmd == "restart":
+		os.system("cls" if os.name == "nt" else "clear")
 		print("Restarting...")
 		restart()
 
