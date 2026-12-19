@@ -12,12 +12,16 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 
 def clear():
 	os.system("cls" if os.name == "nt" else "clear")
+	
+	print(f"BoomerOS V{VERSION} (Legacy)")
+	print("This project is so small, it could fit into a floppy disk!")
+	print("Type 'help' for a list of commands")
 
 
 def restart():
@@ -25,6 +29,8 @@ def restart():
 
 
 def update_boomeros():
+	os.system("cls" if os.name == "nt" else "clear")
+	
 	print("Checking for updates...")
 
 	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS-Legacy.py"
@@ -57,6 +63,8 @@ def update_boomeros():
 		temp.write_bytes(newest)
 		os.replace(temp, file)
 
+		os.system("cls" if os.name == "nt" else "clear")
+
 		print("Update installed! Restarting...")
 		time.sleep(3)
 		os.execv(sys.executable, [sys.executable] + sys.argv)
@@ -77,7 +85,7 @@ while True:
 	if cmd == "help":
 		clear()
 		print("Here are some commands you can run:")
-		print("end: Ends BoomerOS")
+		print("end: Stops BoomerOS")
 		print("update: Checks for updates")
 		print("restart: Restarts BoomerOS")
 		print("clear: Clears the terminal")
