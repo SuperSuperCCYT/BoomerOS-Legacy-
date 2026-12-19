@@ -23,43 +23,10 @@ def restart():
 	os.execv(sys.executable, [sys.executable] + sys.argv)
 
 
-clear()
-
-print(f"BoomerOS V{VERSION} (Legacy)")
-print("This project is so small, it could fit into a floppy disk!")
-print("Type 'help' for a list of commands")
-
-while True:
-	cmd = input("BoomerOS> ").strip().lower()
-
-	if cmd == "help":
-		clear()
-		print("Here are some commands you can run:")
-		print("end: Ends BoomerOS")
-		print("update: Checks for updates")
-		print("home: Restarts BoomerOS")
-		print("clear: Clears the terminal")
-		print("about: Opens the About menu")
-		print("Type 'back' to return")
-
-		while input("Help> ").strip().lower() != "back":
-			print("Unknown command. Type 'back'.")
-
-		clear()
-
-	elif cmd == "update":
-		import os
-import sys
-import time
-import shutil
-import urllib.request
-from pathlib import Path
-
-
 def update_boomeros():
 	print("Checking for updates...")
 
-	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/main/BoomerOS%28Legacy%29.py"
+	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS(Legacy).py"
 
 	try:
 		request = urllib.request.Request(
@@ -97,6 +64,32 @@ def update_boomeros():
 		print("Update failed:", error)
 		time.sleep(3)
 
+clear()
+
+print(f"BoomerOS V{VERSION} (Legacy)")
+print("This project is so small, it could fit into a floppy disk!")
+print("Type 'help' for a list of commands")
+
+while True:
+	cmd = input("BoomerOS> ").strip().lower()
+
+	if cmd == "help":
+		clear()
+		print("Here are some commands you can run:")
+		print("end: Ends BoomerOS")
+		print("update: Checks for updates")
+		print("home: Restarts BoomerOS")
+		print("clear: Clears the terminal")
+		print("Type 'back' to return")
+
+		while input("Help> ").strip().lower() != "back":
+			print("Unknown command. Type 'back'.")
+
+		clear()
+
+	elif cmd == "update":
+		update_boomeros()
+
 	elif cmd == "end":
 		print("Ending...")
 		time.sleep(2)
@@ -109,18 +102,6 @@ def update_boomeros():
 		restart()
 
 	elif cmd == "clear":
-		clear()
-
-	elif cmd == "about":
-		clear()
-		print("=== About BoomerOS ===")
-		print(f"Version: {VERSION} (BETA)")
-		print("Creator: FishFeel Studios/SuperSuperCCYT")
-		print("Type 'back' to return")
-
-		while input("About> ").strip().lower() != "back":
-			print("Unknown command. Type 'back'.")
-
 		clear()
 
 	else:
