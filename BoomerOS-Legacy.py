@@ -234,10 +234,10 @@ while True:
 		clear()
 			
 
-		else:
-			print("Unknown command. Type 'back' or a game number.")
-			time.sleep(1.5)
-			clear()
+	else:
+		print("Unknown command. Type 'back' or a game number.")
+		time.sleep(1.5)
+		clear()
 
 	elif cmd == "clear":
 		clear()
