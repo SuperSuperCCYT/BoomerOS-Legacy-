@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -62,7 +62,7 @@ def update_boomeros():
 
 	print("Checking for updates...")
 
-	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS-Legacy.py"
+	url = "https://api.github.com/repos/SuperSuperCCYT/BoomerOS-Legacy-/git/trees/main"
 
 	try:
 		request = urllib.request.Request(
@@ -212,8 +212,12 @@ while True:
 		elif cmd == "changelog":
 			os.system("cls" if os.name == "nt" else "clear")
 			print("=== ChangeLog ===")
-			print("-- V1.1.0 --")
+			print("--- V1.1.0 ---")
 			print("ChangeLog was added")
+			print("--------------------")
+			print("--- V1.1.1 ---")
+			print("Changed how BoomerOS downloads updates for bug fixes")
+			print("Changed the UI of the ChangeLog very subtly")
 			print("--------------------")
 			print("Type 'home' to exit games")
 
