@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.1.3"
+VERSION = "1.1.4"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -166,11 +166,11 @@ while True:
 			print("(1) Behind a bush")
 			print("(2) Behind a tree")
 			print("(3) Behind the seeker")
-			print("Type 'exit' to quit game and go to home menu")
+			print("Type 'back' to quit game and go to home menu")
 
 			HSHiding = input("Hiding Spot> ").strip().lower()
 
-			if HSHiding == "exit":
+			if HSHiding == "back":
 				clear()
 				continue
 
@@ -233,10 +233,14 @@ while True:
 			print("ChangeLog bug fixed that wouldnt let people accsess it")
 			print("Minor bug fixes")
 			print("--------------------")
-			print("Type 'home' to exit games")
+			print("--- V1.1.4 ---")
+			print("Changes how you leave the game menu to match up with others")
+			print("Makes the ChangeLog show 'ChangeLog' at the bottom insted of 'games'")
+			print("--------------------")
+			print("Type 'back' to exit ChangeLog")
 	
-			while input("ChangeLog> ").strip().lower() != "home":
-					print("Unknown command. Type 'home'.")
+			while input("ChangeLog> ").strip().lower() != "back":
+					print("Unknown command. Type 'back'.")
 	
 			clear()
 		
