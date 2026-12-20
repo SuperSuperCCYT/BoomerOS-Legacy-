@@ -125,7 +125,7 @@ while True:
 		GChoise = input("Games> ").strip().lower()
 		
 		if GChoice == "back":
-                break
+            break
             elif GChoice == "1":
 				os.system("cls" if os.name == "nt" else "clear")
 				print("What is your name?")
