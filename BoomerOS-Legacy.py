@@ -218,13 +218,14 @@ while True:
 			print("--- V1.1.1 ---")
 			print("Changed how BoomerOS downloads updates for bug fixes")
 			print("Changed the UI of the ChangeLog very subtly")
+			print("Minor bug fixes")
 			print("--------------------")
 			print("Type 'home' to exit games")
 
 			while input("ChangeLog> ").strip().lower() != "home":
 					print("Unknown command. Type 'home'.")
 
-				clear()
+			clear()
 			
 
 		else:
