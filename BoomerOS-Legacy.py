@@ -208,8 +208,14 @@ while True:
 				print("Unknown hiding spot.")
 				time.sleep(1.5)
 				clear()
+			
 
-	elif cmd == "changelog":
+	else:
+		print("Unknown command. Type 'back' or a game number.")
+		time.sleep(1.5)
+		clear()
+		
+elif cmd == "changelog":
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== ChangeLog ===")
 		print("--- V1.1.0 ---")
@@ -225,6 +231,7 @@ while True:
 		print("--------------------")
 		print("--- V1.1.3 ---")
 		print("ChangeLog bug fixed that wouldnt let people accsess it")
+		print("Minor bug fixes")
 		print("--------------------")
 		print("Type 'home' to exit games")
 
@@ -232,13 +239,6 @@ while True:
 				print("Unknown command. Type 'home'.")
 
 		clear()
-			
-
-	else:
-		print("Unknown command. Type 'back' or a game number.")
-		time.sleep(1.5)
-		clear()
-
 	elif cmd == "clear":
 		clear()
 
