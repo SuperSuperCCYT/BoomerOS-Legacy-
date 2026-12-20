@@ -1,6 +1,6 @@
-# BoomerOS
-# Original creator: FishFeel Studios/SuperSuperCCYT
-# Copyright (c) 2026 FishFeel Studios/SuperSuperCCYT
+# BoomerOS (Legacy)
+# Original Creator: FishFeel Studios/SuperSuperCCYT
+# Copyright (c) 2026/2027 FishFeel Studios/SuperSuperCCYT
 # Licensed under the zlib License.
 # See LICENSE for details.
 
@@ -18,7 +18,7 @@ RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 def clear():
 	os.system("cls" if os.name == "nt" else "clear")
-	
+
 	print(f"BoomerOS V{VERSION} (Legacy)")
 	print("This project is so small, it could fit into a floppy disk!... If the floppy disk knows Python!")
 	print("Type 'help' for a list of commands")
@@ -30,7 +30,7 @@ def restart():
 
 def update_boomeros():
 	os.system("cls" if os.name == "nt" else "clear")
-	
+
 	print("Checking for updates...")
 
 	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS-Legacy.py"
@@ -48,10 +48,7 @@ def update_boomeros():
 		current = RUNNING_CODE
 
 		if not newest.strip():
-			os.system("cls" if os.name == "nt" else "clear")
 			raise ValueError("Downloaded file is empty.")
-			time.sleep(3)
-			clear()
 
 		compile(newest, str(file), "exec")
 
@@ -72,7 +69,7 @@ def update_boomeros():
 
 		print("Update installed! Restarting...")
 		time.sleep(3)
-		os.execv(sys.executable, [sys.executable] + sys.argv)
+		restart()
 
 	except (OSError, SyntaxError, ValueError) as error:
 		print("Update failed:", error)
@@ -115,72 +112,78 @@ while True:
 		os.system("cls" if os.name == "nt" else "clear")
 		print("Restarting...")
 		restart()
-		
+
 	elif cmd == "games":
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== Games ===")
-		print("(1) Hide & Seek: You are the hider and cant get caught")
+		print("(1) Hide & Seek: You are the hider and can't get caught")
 		print("Type 'back' to return")
-		
-		GChoise = input("Games> ").strip().lower()
-		
+
+		GChoice = input("Games> ").strip().lower()
+
 		if GChoice == "back":
-            break
-            elif GChoice == "1":
+			clear()
+			continue
+
+		elif GChoice == "1":
+			os.system("cls" if os.name == "nt" else "clear")
+			print("What is your name?")
+			HSName = input("Name> ")
+
+			os.system("cls" if os.name == "nt" else "clear")
+			print("=== Hide & Seek ===")
+			print(f"{HSName}, you need to find a hiding spot")
+			print("(1) Behind a bush")
+			print("(2) Behind a tree")
+			print("(3) Behind the seeker")
+			print("Type 'exit' to quit game and go to home menu")
+
+			HSHiding = input("Hiding Spot> ").strip().lower()
+
+			if HSHiding == "exit":
+				clear()
+				continue
+
+			elif HSHiding == "1":
 				os.system("cls" if os.name == "nt" else "clear")
-				print("What is your name?")
-				H&SNamme == input("Name> ")
+				print("You got found because the bush has holes")
+				print("Type 'home' to exit games")
 
+				while input("Lost> ").strip().lower() != "home":
+					print("Unknown command. Type 'home'.")
+
+				clear()
+
+			elif HSHiding == "2":
 				os.system("cls" if os.name == "nt" else "clear")
-				print("=== Hide & Seek ===")
-				print(f"{H&SName}, you need to find a hiding spot")
-				print("(1) Behind a bush")
-				print("(2) Behind a tree")
-				print("(3) Behind the seeker")
-				print("Type 'exit' to quit game and go to home menu")
+				print("You won and got found last!")
+				print("Type 'home' to exit games")
 
-				H&SHiding = input("Hiding Spot> ").strip().lower()
+				while input("Won> ").strip().lower() != "home":
+					print("Unknown command. Type 'home'.")
 
-				if H&SHiding == "exit":
-                	break
+				clear()
 
-				elif H&SHiding == "1":
-					os.system("cls" if os.name == "nt" else "clear")
-					print("You got found beacuse the bush has holes")
-					print("Type 'home' to exit games")
+			elif HSHiding == "3":
+				os.system("cls" if os.name == "nt" else "clear")
+				print("You won and got found last!")
+				print("Type 'home' to exit games")
 
-					while input("Lost> ").strip().lower() != "home":
-						print("Unknown command. Type 'back'.")
+				while input("Won> ").strip().lower() != "home":
+					print("Unknown command. Type 'home'.")
 
-					clear()
+				clear()
 
-				elif H&SHiding == "2: 
-					os.system("cls" if os.name == "nt" else "clear")
-					print("You won and got found last!")
-					print("Type 'home' to exit games")
+			else:
+				print("Unknown hiding spot.")
+				time.sleep(1.5)
+				clear()
 
-					while input("Won> ").strip().lower() != "home":
-						print("Unknown command. Type 'back'.")
+		else:
+			print("Unknown command. Type 'back' or a game number.")
+			time.sleep(1.5)
+			clear()
 
-					clear()
-
-				elif H&SHiding == "2: 
-						os.system("cls" if os.name == "nt" else "clear")
-						print("You won and got found last!")
-						print("Type 'home' to exit games")
-	
-						while input("Lost> ").strip().lower() != "home":
-							print("Unknown command. Type 'back'.")
-	
-						clear()	
-
-    
-    		else:
-                print("Unknown command. Type 'back' or a game number.")
-                time.sleep(1.5)
-        clear()
-	
-	
 	elif cmd == "clear":
 		clear()
 
