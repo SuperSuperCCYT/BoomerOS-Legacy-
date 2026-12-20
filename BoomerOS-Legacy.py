@@ -12,14 +12,43 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.8"
+VERSION = "1.0.9"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
+
+import hashlib
+import json
+
+UPDATE_AVAILABLE = False
+
+try:
+	url = "https://api.github.com/repos/SuperSuperCCYT/BoomerOS-Legacy-/git/trees/main"
+
+	request = urllib.request.Request(
+		url,
+		headers={"User-Agent": "BoomerOS-UpdateChecker/1.0"}
+	)
+
+	with urllib.request.urlopen(request, timeout=5) as response:
+		tree = json.load(response)
+
+	for item in tree["tree"]:
+		if item["path"] == "BoomerOS-Legacy.py" and item["type"] == "blob":
+			data = RUNNING_CODE.replace(b"\r\n", b"\n")
+			local_hash = hashlib.sha1(
+				b"blob " + str(len(data)).encode() + b"\0" + data
+			).hexdigest()
+
+			UPDATE_AVAILABLE = local_hash != item["sha"]
+			break
+
+except (OSError, ValueError, KeyError):
+	UPDATE_AVAILABLE = False
 
 
 def clear():
 	os.system("cls" if os.name == "nt" else "clear")
 
-	print(f"BoomerOS V{VERSION} (Legacy)")
+	print(f"BoomerOS V{VERSION} (Legacy)" + (" (An update is available!)" if UPDATE_AVAILABLE else ""))
 	print("This project is so small, it could fit into a floppy disk!... If the floppy disk knows Python!")
 	print("Type 'help' for a list of commands")
 
