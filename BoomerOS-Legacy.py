@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 
@@ -20,7 +20,7 @@ def clear():
 	os.system("cls" if os.name == "nt" else "clear")
 	
 	print(f"BoomerOS V{VERSION} (Legacy)")
-	print("This project is so small, it could fit into a floppy disk!")
+	print("This project is so small, it could fit into a floppy disk!... If the floppy disk knows Python!")
 	print("Type 'help' for a list of commands")
 
 
@@ -87,11 +87,12 @@ while True:
 
 	if cmd == "help":
 		os.system("cls" if os.name == "nt" else "clear")
-		print("Here are some commands you can run:")
+		print("=== Help ===")
 		print("end: Stops BoomerOS")
 		print("update: Checks for updates")
 		print("restart: Restarts BoomerOS")
 		print("clear: Clears the terminal")
+		print("games: Takes you to the game hub to play games")
 		print("Type 'back' to return")
 
 		while input("Help> ").strip().lower() != "back":
@@ -114,7 +115,72 @@ while True:
 		os.system("cls" if os.name == "nt" else "clear")
 		print("Restarting...")
 		restart()
+		
+	elif cmd == "games":
+		os.system("cls" if os.name == "nt" else "clear")
+		print("=== Games ===")
+		print("(1) Hide & Seek: You are the hider and cant get caught")
+		print("Type 'back' to return")
+		
+		GChoise = input("Games> ").strip().lower()
+		
+		if GChoice == "back":
+                break
+            elif GChoice == "1":
+				os.system("cls" if os.name == "nt" else "clear")
+				print("What is your name?")
+				H&SNamme == input("Name> ")
 
+				os.system("cls" if os.name == "nt" else "clear")
+				print("=== Hide & Seek ===")
+				print(f"{H&SName}, you need to find a hiding spot")
+				print("(1) Behind a bush")
+				print("(2) Behind a tree")
+				print("(3) Behind the seeker")
+				print("Type 'exit' to quit game and go to home menu")
+
+				H&SHiding = input("Hiding Spot> ").strip().lower()
+
+				if H&SHiding == "exit":
+                	break
+
+				elif H&SHiding == "1":
+					os.system("cls" if os.name == "nt" else "clear")
+					print("You got found beacuse the bush has holes")
+					print("Type 'home' to exit games")
+
+					while input("Lost> ").strip().lower() != "home":
+						print("Unknown command. Type 'back'.")
+
+					clear()
+
+				elif H&SHiding == "2: 
+					os.system("cls" if os.name == "nt" else "clear")
+					print("You won and got found last!")
+					print("Type 'home' to exit games")
+
+					while input("Won> ").strip().lower() != "home":
+						print("Unknown command. Type 'back'.")
+
+					clear()
+
+				elif H&SHiding == "2: 
+						os.system("cls" if os.name == "nt" else "clear")
+						print("You won and got found last!")
+						print("Type 'home' to exit games")
+	
+						while input("Lost> ").strip().lower() != "home":
+							print("Unknown command. Type 'back'.")
+	
+						clear()	
+
+    
+    		else:
+                print("Unknown command. Type 'back' or a game number.")
+                time.sleep(1.5)
+        clear()
+	
+	
 	elif cmd == "clear":
 		clear()
 
