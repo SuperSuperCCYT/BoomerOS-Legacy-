@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.1.4"
+VERSION = "1.1.5"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -196,10 +196,10 @@ while True:
 
 			elif HSHiding == "3":
 				os.system("cls" if os.name == "nt" else "clear")
-				print("You won and got found last!")
+				print("You lost and got found first (why would you even hide THERE???)")
 				print("Type 'home' to exit games")
 
-				while input("Won> ").strip().lower() != "home":
+				while input("Lost> ").strip().lower() != "home":
 					print("Unknown command. Type 'home'.")
 
 				clear()
@@ -236,6 +236,9 @@ while True:
 			print("--- V1.1.4 ---")
 			print("Changes how you leave the game menu to match up with others")
 			print("Makes the ChangeLog show 'ChangeLog' at the bottom insted of 'games'")
+			print("--------------------")
+			print("--- V1.1.5 ---")
+			print("Fixed the option 3 bug in the Hide & Seek game")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
