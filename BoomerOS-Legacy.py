@@ -62,7 +62,7 @@ def update_boomeros():
 
 	print("Checking for updates...")
 
-	url = "https://api.github.com/repos/SuperSuperCCYT/BoomerOS-Legacy-/git/trees/main"
+	url = "UPDATE_URL"
 
 	try:
 		request = urllib.request.Request(
