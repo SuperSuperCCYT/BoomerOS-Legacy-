@@ -12,7 +12,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.0.9"
+VERSION = "1.1.0"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -119,6 +119,7 @@ while True:
 		print("restart: Restarts BoomerOS")
 		print("clear: Clears the terminal")
 		print("games: Takes you to the game hub to play games")
+		print("changelog: Shows you what has been added or changed with each version (oldest is when the changelog was added)")
 		print("Type 'back' to return")
 
 		while input("Help> ").strip().lower() != "back":
@@ -207,6 +208,20 @@ while True:
 				print("Unknown hiding spot.")
 				time.sleep(1.5)
 				clear()
+
+		elif cmd == "changelog":
+			os.system("cls" if os.name == "nt" else "clear")
+			print("=== ChangeLog ===")
+			print("-- V1.1.0 --")
+			print("ChangeLog was added")
+			print("--------------------")
+			print("Type 'home' to exit games")
+
+			while input("ChangeLog> ").strip().lower() != "home":
+					print("Unknown command. Type 'home'.")
+
+				clear()
+			
 
 		else:
 			print("Unknown command. Type 'back' or a game number.")
