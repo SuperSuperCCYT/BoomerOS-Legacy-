@@ -215,30 +215,31 @@ while True:
 			time.sleep(1.5)
 			clear()
 		
-elif cmd == "changelog":
-		os.system("cls" if os.name == "nt" else "clear")
-		print("=== ChangeLog ===")
-		print("--- V1.1.0 ---")
-		print("ChangeLog was added")
-		print("--------------------")
-		print("--- V1.1.1 ---")
-		print("Changed how BoomerOS downloads updates for bug fixes")
-		print("Changed the UI of the ChangeLog very subtly")
-		print("Minor bug fixes")
-		print("--------------------")
-		print("--- V1.1.2 ---")
-		print("Updater bug fix")
-		print("--------------------")
-		print("--- V1.1.3 ---")
-		print("ChangeLog bug fixed that wouldnt let people accsess it")
-		print("Minor bug fixes")
-		print("--------------------")
-		print("Type 'home' to exit games")
-
-		while input("ChangeLog> ").strip().lower() != "home":
-				print("Unknown command. Type 'home'.")
-
-		clear()
+	elif cmd == "changelog":
+			os.system("cls" if os.name == "nt" else "clear")
+			print("=== ChangeLog ===")
+			print("--- V1.1.0 ---")
+			print("ChangeLog was added")
+			print("--------------------")
+			print("--- V1.1.1 ---")
+			print("Changed how BoomerOS downloads updates for bug fixes")
+			print("Changed the UI of the ChangeLog very subtly")
+			print("Minor bug fixes")
+			print("--------------------")
+			print("--- V1.1.2 ---")
+			print("Updater bug fix")
+			print("--------------------")
+			print("--- V1.1.3 ---")
+			print("ChangeLog bug fixed that wouldnt let people accsess it")
+			print("Minor bug fixes")
+			print("--------------------")
+			print("Type 'home' to exit games")
+	
+			while input("ChangeLog> ").strip().lower() != "home":
+					print("Unknown command. Type 'home'.")
+	
+			clear()
+		
 	elif cmd == "clear":
 		clear()
 
