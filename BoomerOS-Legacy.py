@@ -235,9 +235,9 @@ while True:
 			print("(2) Dark")
 			print("Type in a settings number to do that command, or type 'back' to go to the main menu")
 
-			Light&DarkS = input("Light & Dark mode> ").strip().lower()
+			Light_Dark = input("Light & Dark mode> ").strip().lower()
 
-			if Light&DarkS == "1":
+			if Light_Dark == "1":
 				os.system("cls" if os.name == "nt" else "clear")
 				print("Changing theme...")
 				time.sleep(3)
@@ -249,7 +249,7 @@ while True:
 				clear()
 
 			
-			elif Light&DarkS == "2":
+			elif Light_Dark == "2":
 				os.system("cls" if os.name == "nt" else "clear")
 				print("Changing theme...")
 				time.sleep(3)
@@ -261,8 +261,8 @@ while True:
 				clear()
 
 			
-				elif Light&DarkS == "back":
-					clear()
+			elif Light_Dark == "back":
+				clear()
 
 		
 		elif Settings == "back":
@@ -300,12 +300,12 @@ while True:
 			print("Added the Light & Dark mode settings")
 			print("--------------------")
 			print("--- V1.1.7 ---")
-			print("Bug fixes with V1.1.6")
+			print("V1.1.6 bug fixes")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
 			while input("ChangeLog> ").strip().lower() != "back":
-					print("Unknown command. Type 'back'.")
+				print("Unknown command. Type 'back'.")
 	
 			clear()
 		
