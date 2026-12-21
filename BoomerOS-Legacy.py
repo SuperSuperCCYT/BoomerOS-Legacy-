@@ -16,7 +16,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.1.8"
+VERSION = "1.1.9"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -139,7 +139,7 @@ while True:
 		os.system("cls" if os.name == "nt" else "clear")
 		print("Ending...")
 		time.sleep(2)
-		clear()
+		os.system("cls" if os.name == "nt" else "clear")
 		print("BoomerOS stopped")
 		sys.exit()
 
@@ -304,6 +304,9 @@ while True:
 			print("--------------------")
 			print("--- V1.1.8 ---")
 			print("-Changes how the Help and ChangeLog splits text to be more readable and more easy to seprate text")
+			print("--------------------")
+			print("--- V1.1.9 ---")
+			print("-When ending, dosnt show the home menu now")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
