@@ -16,7 +16,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.1.9"
+VERSION = "1.2.0"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -115,16 +115,17 @@ clear()
 while True:
 	cmd = input("BoomerOS> ").strip().lower()
 
-	if cmd == "help":
+	if cmd in ("help", "hlp"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== Help ===")
+		print("-'help'/'hlp': Shows the help menu")
 		print("-'end': Stops BoomerOS")
-		print("-'update': Checks for updates")
-		print("-'restart': Restarts BoomerOS")
-		print("-'clear': Clears the terminal")
-		print("-'games': Takes you to the game hub to play games")
-		print("-'changelog': Shows you what has been added or changed with each version (oldest is when the changelog was added)")
-		print("-'settings': Brings you to settings")
+		print("-'update'/'upd': Checks for updates")
+		print("-'restart'/'rst': Restarts BoomerOS")
+		print("-'clear'/'cls': Clears the terminal")
+		print("-'games'/'gm': Takes you to the game hub to play games")
+		print("-'changelog'/'chlog': Shows you what has been added or changed with each version (oldest is when the changelog was added)")
+		print("-'settings'/'setn': Brings you to settings")
 		print("Type 'back' to return")
 
 		while input("Help> ").strip().lower() != "back":
@@ -132,7 +133,7 @@ while True:
 
 		clear()
 
-	elif cmd == "update":
+	elif cmd in ("update", "upd"):
 		update_boomeros()
 
 	elif cmd == "end":
@@ -143,12 +144,12 @@ while True:
 		print("BoomerOS stopped")
 		sys.exit()
 
-	elif cmd == "restart":
+	elif cmd in ("restart", "rst"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("Restarting...")
 		restart()
 
-	elif cmd == "games":
+	elif cmd in ("games", "gm"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== Games ===")
 		print("(1) Hide & Seek: You are the hider and can't get caught")
@@ -220,7 +221,7 @@ while True:
 			time.sleep(1.5)
 			clear()
 
-	elif cmd == "settings":
+	elif cmd in ("settings", "setn"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== Settings ===")
 		print("(1) Light & Dark mode")
@@ -270,7 +271,7 @@ while True:
 
 
 		
-	elif cmd == "changelog":
+	elif cmd in ("changelog", "chlog"):
 			os.system("cls" if os.name == "nt" else "clear")
 			print("=== ChangeLog ===")
 			print("--- V1.1.0 ---")
@@ -308,6 +309,10 @@ while True:
 			print("--- V1.1.9 ---")
 			print("-When ending, dosnt show the home menu now")
 			print("--------------------")
+			print("--- V1.2.0 ---")
+			print("-Made typing shortcuts so you dont have to type the whole thing (see the help meu to see the new shortcuts)")
+			print("-Added the help command to the help menu")
+			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
 			while input("ChangeLog> ").strip().lower() != "back":
@@ -315,7 +320,7 @@ while True:
 	
 			clear()
 		
-	elif cmd == "clear":
+	elif cmd in ("clear", "cls"):
 		clear()
 
 	else:
