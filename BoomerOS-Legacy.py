@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.1"
+VERSION = "1.2.2"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -59,8 +59,7 @@ def clear():
 
 
 def restart():
-	subprocess.Popen([sys.executable] + sys.argv)
-    	sys.exit()
+	os.execv(sys.executable, [sys.executable] + sys.argv)
 
 
 def update_boomeros():
@@ -317,6 +316,8 @@ while True:
 			print("--------------------")
 			print("--- V1.2.1 ---")
 			print("-Fixed (hopefully) the restart command on some devices")
+			print("--- V1.2.2 ---")
+			print("-Fixed restart command back to its original command")
 			print("Type 'back' to exit ChangeLog")
 	
 			while input("ChangeLog> ").strip().lower() != "back":
