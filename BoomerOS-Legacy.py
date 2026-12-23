@@ -9,6 +9,7 @@ import os
 os.system("cls" if os.name == "nt" else "clear")
 print("Loading...")
 
+import subprocess
 import time
 import sys
 import urllib.request
@@ -16,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -58,7 +59,8 @@ def clear():
 
 
 def restart():
-	os.execv(sys.executable, [sys.executable] + sys.argv)
+	subprocess.Popen([sys.executable] + sys.argv)
+    sys.exit()
 
 
 def update_boomeros():
@@ -313,6 +315,8 @@ while True:
 			print("-Made typing shortcuts so you dont have to type the whole thing (see the help meu to see the new shortcuts)")
 			print("-Added the help command to the help menu")
 			print("--------------------")
+			print("--- V1.2.1 ---")
+			print("-Fixed (hopefully) the restart command on some devices")
 			print("Type 'back' to exit ChangeLog")
 	
 			while input("ChangeLog> ").strip().lower() != "back":
