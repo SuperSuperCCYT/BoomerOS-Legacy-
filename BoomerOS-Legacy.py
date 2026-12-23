@@ -60,7 +60,7 @@ def clear():
 
 def restart():
 	subprocess.Popen([sys.executable] + sys.argv)
-    sys.exit()
+    	sys.exit()
 
 
 def update_boomeros():
