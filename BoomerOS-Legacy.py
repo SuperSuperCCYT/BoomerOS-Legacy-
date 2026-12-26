@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.2"
+VERSION = "1.2.3"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -316,8 +316,13 @@ while True:
 			print("--------------------")
 			print("--- V1.2.1 ---")
 			print("-Fixed (hopefully) the restart command on some devices")
+			print("--------------------")
 			print("--- V1.2.2 ---")
 			print("-Fixed restart command back to its original command")
+			print("--------------------")
+			print("--- V1.2.3 ---")
+			print("-Fixed spacing on ChangeLog for V1.2.1 and V1.2.2")
+			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
 			while input("ChangeLog> ").strip().lower() != "back":
