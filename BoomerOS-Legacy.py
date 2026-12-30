@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.3"
+VERSION = "1.2.4"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -241,11 +241,17 @@ while True:
 
 			if Light_Dark == "1":
 				os.system("cls" if os.name == "nt" else "clear")
-				print("Changing theme...")
-				time.sleep(3)
+				print("3")
+				time.sleep(1)
+				os.system("cls" if os.name == "nt" else "clear")
+				print("2")
+				time.sleep(1)
+				os.system("cls" if os.name == "nt" else "clear")
+				print("1")
+				time.sleep(1)
 				print("\033[30;47m", end="", flush=True)
 				os.system("cls" if os.name == "nt" else "clear")
-				print("Adapting other menus...")
+				print("Adapting BoomerOS... Do Not close the terminal")
 				time.sleep(4)
 
 				clear()
@@ -253,8 +259,13 @@ while True:
 			
 			elif Light_Dark == "2":
 				os.system("cls" if os.name == "nt" else "clear")
-				print("Changing theme...")
-				time.sleep(3)
+				print("3")
+				time.sleep(1)
+				os.system("cls" if os.name == "nt" else "clear")
+				print("2")
+				time.sleep(1)
+				os.system("cls" if os.name == "nt" else "clear")
+				print("1")
 				print("\033[37;40m", end="", flush=True)
 				os.system("cls" if os.name == "nt" else "clear")
 				print("Adapting other menus...")
@@ -322,6 +333,9 @@ while True:
 			print("--------------------")
 			print("--- V1.2.3 ---")
 			print("-Fixed spacing on ChangeLog for V1.2.1 and V1.2.2")
+			print("--------------------")
+			print("--- V1.2.4 ---")
+			print("-Changed the speed and timing for changing the theme")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
