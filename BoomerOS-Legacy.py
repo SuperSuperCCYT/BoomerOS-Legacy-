@@ -53,7 +53,7 @@ except (OSError, ValueError, KeyError):
 def clear():
 	os.system("cls" if os.name == "nt" else "clear")
 
-	print(f"BoomerOS V{VERSION} (Legacy)" + (" (An update is available!)" if UPDATE_AVAILABLE else ""))
+	print(f"BoomerOS V{VERSION} (Legacy) (Hide & Seek is getting removed soon!)" + (" (An update is available!)" if UPDATE_AVAILABLE else ""))
 	print("This project is so small, it could fit into a floppy disk!... If the floppy disk knows Python!")
 	print("Type 'help' for a list of commands")
 
