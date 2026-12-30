@@ -149,80 +149,74 @@ while True:
 		os.system("cls" if os.name == "nt" else "clear")
 		print("Restarting...")
 		restart()
-
+		
 	elif cmd in ("games", "gm"):
-		os.system("cls" if os.name == "nt" else "clear")
-		print("=== Games ===")
-		print("(1) Fishing Frendzy")
-		print("Type 'back' to return")
-
-		GChoice = input("Games> ").strip().lower()
-
-		if GChoice == "back":
-			clear()
-			continue
-
-		elif GChoice == "1":
 			os.system("cls" if os.name == "nt" else "clear")
-			print("Loading 'Fishing Frenzy'...")
+			print("=== Games ===")
+			print("(1) Fishing Frendzy")
+			print("Type 'back' to return")
+	
+			GChoice = input("Games> ").strip().lower()
+	
+			if GChoice == "back":
+				clear()
+				continue
+	
+			elif GChoice == "1":
+				os.system("cls" if os.name == "nt" else "clear")
+				print("Loading 'Fishing Frenzy'...")
+	
+				import random
+	
+				os.system("cls" if os.name == "nt" else "clear")
+				print("Fishing Frenzy V1.0.2")
+				print("Press any button to start")
+	
+				if sys.platform.startswith("win"):
+					import msvcrt
+					msvcrt.getch()
+				else:
+					input()
+	
+				def GameFishingFrenzy():
+					total_fish = 0  # Keeps track of all fish caught
+	
+					while True:
+						os.system("cls" if os.name == "nt" else "clear")
+						print(f"Total fish caught: {total_fish}")
+						print("Waiting for fish...")
+						time.sleep(2)
+	
+						os.system("cls" if os.name == "nt" else "clear")
+						print("Fish found, press ENTER to attempt to get it!")
+						input()
+	
+						chance = random.randint(1, 2)
+	
+						if chance == 1:
+							total_fish += 1
+							os.system("cls" if os.name == "nt" else "clear")
+							print("You caught a fish!")
+							time.sleep(2)
+						else:
+							os.system("cls" if os.name == "nt" else "clear")
+							print("The fish got away, you're kinda clumsy I guess")
+							time.sleep(2)
+	
+						print(f"Total fish caught: {total_fish}")
+						play_again = input("\nPress ENTER to play again, press Q to end: ")
+						if play_again.lower() == "q":
+							print("Game Simulation Ended, returing to BoomerOS...")
+							time.sleep(3)
+							restart()
+	
+				GameFishingFrenzy()
+	
+			else:
+				print("Unknown command. Type 'back' or a game number.")
+				time.sleep(1.5)
+				clear()
 			
-			import os
-			import sys
-			import time
-			import shutil
-			import random
-			
-			os.system("cls" if os.name == "nt" else "clear")
-		    print("Fishing Frenzy V1.0.2")
-		    print("Press any button to start")
-		
-		    if sys.platform.startswith("win"):
-		        import msvcrt
-		        msvcrt.getch()
-		    else:
-		        input()
-		
-		
-		def GameFishingFrenzy():
-		    total_fish = 0  # Keeps track of all fish caught
-		
-		    while True:
-		        os.system("cls" if os.name == "nt" else "clear")
-		        print(f"Total fish caught: {total_fish}")
-		        print("Waiting for fish...")
-		        time.sleep(2)
-		
-		        os.system("cls" if os.name == "nt" else "clear")
-		        print("Fish found, press ENTER to attempt to get it!")
-		        input()
-		
-		        chance = random.randint(1, 2)
-		
-		        if chance == 1:
-		            total_fish += 1
-		            os.system("cls" if os.name == "nt" else "clear")
-		            print("You caught a fish!")
-		            time.sleep(2)
-		        else:
-		            os.system("cls" if os.name == "nt" else "clear")
-		            print("The fish got away, you're kinda clumsy I guess")
-		            time.sleep(2)
-		
-		        print(f"Total fish caught: {total_fish}")
-		        play_again = input("\nPress ENTER to play again, press Q to end: ")
-		        if play_again.lower() == "q":
-					print("Game Simulation Ended, returing to BoomerOS...")
-					time.sleep(3)
-					restart()
-					
-		GameFishingFrenzy()            
-			
-
-		else:
-			print("Unknown command. Type 'back' or a game number.")
-			time.sleep(1.5)
-			clear()
-
 	elif cmd in ("settings", "setn"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== Settings ===")
