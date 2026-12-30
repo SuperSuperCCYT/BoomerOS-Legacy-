@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.4"
+VERSION = "1.2.5"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -53,7 +53,7 @@ except (OSError, ValueError, KeyError):
 def clear():
 	os.system("cls" if os.name == "nt" else "clear")
 
-	print(f"BoomerOS V{VERSION} (Legacy) (Hide & Seek is getting removed soon!)" + (" (An update is available!)" if UPDATE_AVAILABLE else ""))
+	print(f"BoomerOS V{VERSION} (Legacy)" + (" (An update is available!)" if UPDATE_AVAILABLE else ""))
 	print("This project is so small, it could fit into a floppy disk!... If the floppy disk knows Python!")
 	print("Type 'help' for a list of commands")
 
@@ -153,7 +153,7 @@ while True:
 	elif cmd in ("games", "gm"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== Games ===")
-		print("(1) Hide & Seek: You are the hider and can't get caught")
+		print("(1) Fishing Frendzy")
 		print("Type 'back' to return")
 
 		GChoice = input("Games> ").strip().lower()
@@ -164,57 +164,58 @@ while True:
 
 		elif GChoice == "1":
 			os.system("cls" if os.name == "nt" else "clear")
-			print("What is your name?")
-			HSName = input("Name> ")
-
+			print("Loading 'Fishing Frenzy'...")
+			
+			import os
+			import sys
+			import time
+			import shutil
+			import random
+			
 			os.system("cls" if os.name == "nt" else "clear")
-			print("=== Hide & Seek ===")
-			print(f"{HSName}, you need to find a hiding spot")
-			print("(1) Behind a bush")
-			print("(2) Behind a tree")
-			print("(3) Behind the seeker")
-			print("Type 'back' to quit game and go to home menu")
-
-			HSHiding = input("Hiding Spot> ").strip().lower()
-
-			if HSHiding == "back":
-				clear()
-				continue
-
-			elif HSHiding == "1":
-				os.system("cls" if os.name == "nt" else "clear")
-				print("You got found because the bush has holes")
-				print("Type 'home' to exit games")
-
-				while input("Lost> ").strip().lower() != "home":
-					print("Unknown command. Type 'home'.")
-
-				clear()
-
-			elif HSHiding == "2":
-				os.system("cls" if os.name == "nt" else "clear")
-				print("You won and got found last!")
-				print("Type 'home' to exit games")
-
-				while input("Won> ").strip().lower() != "home":
-					print("Unknown command. Type 'home'.")
-
-				clear()
-
-			elif HSHiding == "3":
-				os.system("cls" if os.name == "nt" else "clear")
-				print("You lost and got found first (why would you even hide THERE???)")
-				print("Type 'home' to exit games")
-
-				while input("Lost> ").strip().lower() != "home":
-					print("Unknown command. Type 'home'.")
-
-				clear()
-
-			else:
-				print("Unknown hiding spot.")
-				time.sleep(1.5)
-				clear()
+		    print("Fishing Frenzy V1.0.2")
+		    print("Press any button to start")
+		
+		    if sys.platform.startswith("win"):
+		        import msvcrt
+		        msvcrt.getch()
+		    else:
+		        input()
+		
+		
+		def GameFishingFrenzy():
+		    total_fish = 0  # Keeps track of all fish caught
+		
+		    while True:
+		        os.system("cls" if os.name == "nt" else "clear")
+		        print(f"Total fish caught: {total_fish}")
+		        print("Waiting for fish...")
+		        time.sleep(2)
+		
+		        os.system("cls" if os.name == "nt" else "clear")
+		        print("Fish found, press ENTER to attempt to get it!")
+		        input()
+		
+		        chance = random.randint(1, 2)
+		
+		        if chance == 1:
+		            total_fish += 1
+		            os.system("cls" if os.name == "nt" else "clear")
+		            print("You caught a fish!")
+		            time.sleep(2)
+		        else:
+		            os.system("cls" if os.name == "nt" else "clear")
+		            print("The fish got away, you're kinda clumsy I guess")
+		            time.sleep(2)
+		
+		        print(f"Total fish caught: {total_fish}")
+		        play_again = input("\nPress ENTER to play again, press Q to end: ")
+		        if play_again.lower() == "q":
+					print("Game Simulation Ended, returing to BoomerOS...")
+					time.sleep(3)
+					restart()
+					
+		GameFishingFrenzy()            
 			
 
 		else:
@@ -336,6 +337,9 @@ while True:
 			print("--------------------")
 			print("--- V1.2.4 ---")
 			print("-Changed the speed and timing for changing the theme")
+			print("--------------------")
+			print("--- V1.2.5 ---")
+			print("-Replaced Hide & Seek with one of my real games, Fishing Frendzy")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
