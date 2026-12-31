@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.5"
+VERSION = "1.2.6"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -125,7 +125,7 @@ while True:
 		print("-'restart'/'rst': Restarts BoomerOS")
 		print("-'clear'/'cls': Clears the terminal")
 		print("-'games'/'gm': Takes you to the game hub to play games")
-		print("-'changelog'/'chlog': Shows you what has been added or changed with each version (oldest is when the changelog was added)")
+		print("-'changelog'/'chlog': Shows you what has been added or changed with each version (oldest is when the ChangeLog was added)")
 		print("-'settings'/'setn': Brings you to settings")
 		print("Type 'back' to return")
 
@@ -333,7 +333,11 @@ while True:
 			print("-Changed the speed and timing for changing the theme")
 			print("--------------------")
 			print("--- V1.2.5 ---")
-			print("-Replaced Hide & Seek with one of my real games, Fishing Frendzy")
+			print("-Replaced Hide & Seek with one of my real games, Fishing Frenzy")
+			print("--------------------")
+			print("--- V1.2.6 ---")
+			print("-Changed capitalization in the help menu")
+			print("-Fixed spelling in the spelling in the ChangeLog")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
