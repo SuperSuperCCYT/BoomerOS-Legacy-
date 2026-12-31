@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.6"
+VERSION = "1.2.7"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -154,6 +154,7 @@ while True:
 			os.system("cls" if os.name == "nt" else "clear")
 			print("=== Games ===")
 			print("(1) Fishing Frendzy")
+			print("(2) True or False")
 			print("Type 'back' to return")
 	
 			GChoice = input("Games> ").strip().lower()
@@ -211,6 +212,71 @@ while True:
 							restart()
 	
 				GameFishingFrenzy()
+
+			elif GChoice == "2":
+				
+				os.system("cls" if os.name == "nt" else "clear")
+				print("Loading 'True or False'...")
+				
+				import os
+				import time
+				import random
+				
+				time.sleep(1)
+				
+				def GameTrueorFalse():
+				    os.system("cls" if os.name == "nt" else "clear")
+				
+				    print("Think of a fact you want to know, and type in a random number!")
+				    print("Caution: DO NOT take this for real fact or advice, search it up for real answers, this is just a game")
+				
+				    time.sleep(3)
+				    print("(Larger numbers could result in a longer wait)")
+				
+				    GameTrueorFalseNumber = input("TOF Number> ").strip()
+				
+				    times = int(GameTrueorFalseNumber)
+				    variable = random.randint(1, 2)
+				
+				    for i in range(times):
+				        if variable == 1:
+				            print(f"Fact is true\n{times - i - 1}")
+				            variable = 2
+				
+				        elif variable == 2:
+				            print(f"Fact is false\n{times - i - 1}")
+				            variable = 1
+				
+				    time.sleep(2)
+				
+				    if variable == 2:
+				        print("Final result: TRUE")
+				    else:
+				        print("Final result: FALSE")
+				
+				    time.sleep(2)
+				    print("You can read the lists, then press ENTER to return to menu")
+				    input()
+				
+				
+				while True:
+				    os.system("cls" if os.name == "nt" else "clear")
+				    print("True or False")
+				    print("Press ENTER to start")
+				    print("Type Q to quit")
+				
+				    start = input("> ").strip().lower()
+				
+				    if start == "q":
+				        break
+				
+				    GameTrueorFalse()
+				
+				os.system("cls" if os.name == "nt" else "clear")
+				print("Simulation ended, returning to BoomerOS...")
+				time.sleep(2)
+				restart()
+
 	
 			else:
 				print("Unknown command. Type 'back' or a game number.")
@@ -338,6 +404,9 @@ while True:
 			print("--- V1.2.6 ---")
 			print("-Changed capitalization in the help menu")
 			print("-Fixed spelling in the spelling in the ChangeLog")
+			print("--------------------")
+			print("--- V1.2.7 ---")
+			print("-Added a new game, 'True or False', you put in a number, and it randomly desides if the fact is true or false")
 			print("--------------------")
 			print("Type 'back' to exit ChangeLog")
 	
