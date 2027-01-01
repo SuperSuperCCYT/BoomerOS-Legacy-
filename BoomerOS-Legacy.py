@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.9"
+VERSION = "1.3.0"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -348,6 +348,7 @@ while True:
 	elif cmd in ("changelog", "chlog"):
 		os.system("cls" if os.name == "nt" else "clear")
 		print("=== ChangeLog ===")
+		print("- - - - - - - - - - - - - -")
 		print("What version do you want?")
 		print("--------------------")
 		print("(1) --- V1.X.X (CURRENT) ---")
@@ -373,6 +374,7 @@ while True:
 			elif ChangeLogV1 == "1":
 				os.system("cls" if os.name == "nt" else "clear")
 				print("=== V1.1.X ===")
+				print("- - - - - - - - - - - - - -")
 				print("--- V1.1.0 ---")
 				print("-ChangeLog was added")
 				print("--------------------")
@@ -417,6 +419,7 @@ while True:
 			elif ChangeLogV1 == "2":
 				os.system("cls" if os.name == "nt" else "clear")
 				print("=== V1.2.X ===")
+				print("- - - - - - - - - - - - - -")
 				print("--- V1.2.0 ---")
 				print("-Made typing shortcuts so you dont have to type the whole thing (see the help meu to see the new shortcuts)")
 				print("-Added the help command to the help menu")
@@ -447,7 +450,7 @@ while True:
 				print("-Changed how the ending text looks")
 				print("-Changed how you use the ChangeLog")
 				print("--------------------")
-				print("--- V1.2.9 (CURRENT) ---")
+				print("--- V1.2.9 ---")
 				print("-Made changing to dark mode the same countdown as light mode to get them the same")
 				print("--------------------")
 				print("Type 'back' to exit the ChangeLog")
@@ -456,6 +459,21 @@ while True:
 					print("Unknown command. Type 'back'.")
 
 				clear()
+			elif ChangeLogV1 == "3":
+				os.system("cls" if os.name == "nt" else "clear")
+				print("=== V1.3.X ===")
+				print("- - - - - - - - - - - - - -")
+				print("--- V1.3.0 (CURRENT) ---")
+				print("-Made spacing between the version title and the first version in it")
+				print("--------------------")
+				print("Type 'back' to exit the ChangeLog")
+
+				while input("ChangeLog V1.3.X> ").strip().lower() != "back":
+					print("Unknown command. Type 'back'.")
+
+				clear()
+
+			
 			else:
 				print("Unknown command. Type 'back' or a version number.")
 				time.sleep(1.5)
