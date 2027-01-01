@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -351,7 +351,7 @@ while True:
 		print("- - - - - - - - - - - - - -")
 		print("What version do you want?")
 		print("--------------------")
-		print("(1) --- V1.X.X (CURRENT) ---")
+		print("(1) --- V1.X.X --- (CURRENT)")
 		print("--------------------")
 		print("Type a number to see its version history, or type 'back' to exit")
 		ChangeLogVX = input("ChangeLog> ").strip().lower()
@@ -366,7 +366,7 @@ while True:
 			print("--------------------")
 			print("(2) --- V1.2.X ---")
 			print("--------------------")
-			print("(3) --- V1.3.X (CURRENT) ---")
+			print("(3) --- V1.3.X --- (CURRENT)")
 			print("--------------------")
 			print("Type a number to see its version history, or type 'back' to exit")
 			ChangeLogV1 = input("ChangeLogV1.X.X> ").strip().lower()
@@ -468,8 +468,11 @@ while True:
 				print("--- V1.3.0 ---")
 				print("-Made spacing between the version title and the first version in it")
 				print("--------------------")
-				print("--- V1.3.1 (CURRENT) ---")
+				print("--- V1.3.1 ---")
 				print("-Fixed the bug where the V1.3.X wasn't showing up as a version option in the V1.X.X option menu")
+				print("--------------------")
+				print("--- V1.3.2 --- (CURRENT)")
+				print("-Changed where the '(CURRENT)' text shows in the ChangeLog")
 				print("--------------------")
 				print("Type 'back' to exit the ChangeLog")
 
