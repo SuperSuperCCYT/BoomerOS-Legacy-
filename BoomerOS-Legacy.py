@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.2.8"
+VERSION = "1.2.9"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -327,6 +327,7 @@ while True:
 				time.sleep(1)
 				os.system("cls" if os.name == "nt" else "clear")
 				print("1")
+				time.sleep(1)
 				print("\033[37;40m", end="", flush=True)
 				os.system("cls" if os.name == "nt" else "clear")
 				print("Adapting other menus...")
@@ -442,9 +443,12 @@ while True:
 				print("--- V1.2.7 ---")
 				print("-Added a new game, 'True or False', you put in a number, and it randomly desides if the fact is true or false")
 				print("--------------------")
-				print("--- V1.2.8 (CURRENT) ---")
+				print("--- V1.2.8 ---")
 				print("-Changed how the ending text looks")
 				print("-Changed how you use the ChangeLog")
+				print("--------------------")
+				print("--- V1.2.9 (CURRENT) ---")
+				print("-Made changing to dark mode the same countdown as light mode to get them the same")
 				print("--------------------")
 				print("Type 'back' to exit the ChangeLog")
 
