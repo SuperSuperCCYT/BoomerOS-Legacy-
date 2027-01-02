@@ -26,7 +26,7 @@ import json
 UPDATE_AVAILABLE = False
 
 try:
-	url = "https://api.github.com/repos/SuperSuperCCYT/BoomerOS-Legacy-/git/trees/main"
+	url = "https://api.github.com/repos/SuperSuperCCYT/BoomerOS-Legacy/git/trees/main"
 
 	request = urllib.request.Request(
 		url,
@@ -67,7 +67,7 @@ def update_boomeros():
 
 	print("Checking for updates...")
 
-	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy-/refs/heads/main/BoomerOS-Legacy.py"
+	url = "https://raw.githubusercontent.com/SuperSuperCCYT/BoomerOS-Legacy/refs/heads/main/BoomerOS-Legacy.py"
 
 	try:
 		request = urllib.request.Request(
