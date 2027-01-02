@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.3.3"
+VERSION = "1.3.4"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -351,7 +351,7 @@ while True:
 		print("- - - - - - - - - - - - - -")
 		print("What version do you want?")
 		print("--------------------")
-		print("(1) --- V1.X.X --- (CURRENT)")
+		print("(1) --- V1.X.X --- (3 Versions) (CURRENT)")
 		print("--------------------")
 		print("Type a number to see its version history, or type 'back' to exit")
 		ChangeLogVX = input("ChangeLog> ").strip().lower()
@@ -362,11 +362,11 @@ while True:
 			os.system("cls" if os.name == "nt" else "clear")
 			print("What version inside V1.X.X do you want?")
 			print("--------------------")
-			print("(1) --- V1.1.X ---")
+			print("(1) --- V1.1.X --- (10 Versions)")
 			print("--------------------")
-			print("(2) --- V1.2.X ---")
+			print("(2) --- V1.2.X --- (10 Versions)")
 			print("--------------------")
-			print("(3) --- V1.3.X --- (CURRENT)")
+			print("(3) --- V1.3.X --- (5 Versions) (CURRENT)")
 			print("--------------------")
 			print("Type a number to see its version history, or type 'back' to exit")
 			ChangeLogV1 = input("ChangeLogV1.X.X> ").strip().lower()
@@ -474,8 +474,11 @@ while True:
 				print("--- V1.3.2 ---")
 				print("-Changed where the '(CURRENT)' text shows in the ChangeLog")
 				print("--------------------")
-				print("--- V1.3.3 --- (CURRENT)")
+				print("--- V1.3.3 ---")
 				print("-Updated the URL for the update checker and downloader")
+				print("--------------------")
+				print("--- V1.3.4 --- (CURRENT)")
+				print("-ChangeLog shows how many versions are in the menus")
 				print("--------------------")
 				print("Type 'back' to exit the ChangeLog")
 
