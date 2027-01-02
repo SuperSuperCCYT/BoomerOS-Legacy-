@@ -17,7 +17,7 @@ import urllib.error
 import shutil
 from pathlib import Path
 
-VERSION = "1.3.2"
+VERSION = "1.3.3"
 RUNNING_CODE = Path(__file__).resolve().read_bytes()
 
 import hashlib
@@ -471,8 +471,11 @@ while True:
 				print("--- V1.3.1 ---")
 				print("-Fixed the bug where the V1.3.X wasn't showing up as a version option in the V1.X.X option menu")
 				print("--------------------")
-				print("--- V1.3.2 --- (CURRENT)")
+				print("--- V1.3.2 ---")
 				print("-Changed where the '(CURRENT)' text shows in the ChangeLog")
+				print("--------------------")
+				print("--- V1.3.3 --- (CURRENT)")
+				print("-Updated the URL for the update checker and downloader")
 				print("--------------------")
 				print("Type 'back' to exit the ChangeLog")
 
